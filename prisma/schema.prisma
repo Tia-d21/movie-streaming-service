@@ -28,9 +28,14 @@ model Movie {
   description String
   posterUrl   String
   videoUrl    String
+  genre       String   @default("Unknown")  // 👈 default value
+  releaseDate DateTime @default("2000-01-01T00:00:00.000Z") // default
+  duration    Int      @default(0)          // default
+  rating      Float?   
   createdAt   DateTime @default(now())
   watchHistory WatchHistory[]
 }
+
 
 model WatchHistory {
   id        Int      @id @default(autoincrement())

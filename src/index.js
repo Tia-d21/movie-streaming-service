@@ -1,27 +1,27 @@
+// src/index.js
 const express = require('express');
-const authRoutes = require('./routes/authRoutes');
-const movieRoutes = require('./routes/movieRoutes');
-const prisma = require('./prisma');
+const cors = require('cors');
+
+const movieRouter = require('./routes/movieRouter');
+const adminRouter = require('./routes/adminRouter');
 
 const app = express();
-app.use(express.json());
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(cors());
+app.use(express.json()); // Parse JSON bodies
 
 // Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/movies', movieRoutes);
+app.use('/movies', movieRouter);
+app.use('/admin', adminRouter); // admin actions: update/delete
 
-// Test route
-app.get('/', async (req, res) => {
-    try {
-        const users = await prisma.user.findMany();
-        res.json({ message: 'Movie Streaming Service API is running 🎬', users });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Database connection failed' });
-    }
+// Health check route
+app.get('/', (req, res) => {
+  res.send('Movie Streaming Backend is running!');
 });
 
-const PORT = process.env.PORT || 5000;
+// Start server
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });

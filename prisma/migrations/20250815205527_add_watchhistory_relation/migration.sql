@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "public"."Movie" ADD COLUMN     "duration" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "genre" TEXT NOT NULL DEFAULT 'Unknown',
+ADD COLUMN     "rating" DOUBLE PRECISION,
+ADD COLUMN     "releaseDate" TIMESTAMP(3) NOT NULL DEFAULT '2000-01-01 00:00:00 +00:00';
